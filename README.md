@@ -169,13 +169,17 @@ make docker-restart
 # Ver status dos containers
 make docker-ps
 
-# Limpar containers e volumes
+# Limpar containers, imagens e volumes
+# ATENÇÃO: apaga também o volume eleicao_keys; sem as chaves,
+# os votos gravados não podem mais ser decifrados
 make docker-clean
 ```
 
 ### Opção 2: Instalação Local
 
 #### Backend (FastAPI)
+
+**Pré-requisitos:** Python 3.12, a biblioteca de sistema `libgomp1` e glibc 2.39 ou mais recente (Ubuntu 24.04+), exigidos pelo pacote `openfhe`.
 
 1. **Instale as dependências:**
 ```bash
@@ -184,14 +188,26 @@ pip install poetry
 poetry install
 ```
 
-2. **Configure o banco de dados e variáveis de ambiente** (veja [fast_backend/README.md](fast_backend/README.md))
+Sem Poetry, use as versões fixadas: `pip install -r requirements.txt` (na raiz do projeto).
 
-3. **Execute o servidor:**
+2. **Configure as variáveis de ambiente** a partir do modelo `env.c` (detalhes em [fast_backend/README.md](fast_backend/README.md)):
+```bash
+cp env.c .env
+```
+
+3. **Crie ou atualize o banco de dados:**
+```bash
+poetry run alembic upgrade head
+```
+
+4. **Execute o servidor:**
 ```bash
 poetry run fastapi dev src/app.py
 ```
 
 #### Frontend (Svelte)
+
+**Pré-requisito:** Node.js 20.19+ ou 22.12+ (exigência do Vite 7).
 
 1. **Instale as dependências:**
 ```bash

@@ -81,7 +81,7 @@ Disponível em `/admin` e nos botões da tela de eleições, apenas para o admin
 ## Configuração e Execução
 
 ### Pré-requisitos
-- Node.js (versão 18 ou superior)
+- Node.js 20.19+ ou 22.12+ (exigência do Vite 7; a imagem Docker usa `node:20-alpine`)
 - npm, pnpm ou yarn
 
 ### Instalação de Dependências
@@ -117,6 +117,11 @@ npm run test:unit
 
 # Todos os testes
 npm run test
+```
+
+Os testes atuais são os exemplos do template do SvelteKit (`src/demo.spec.ts` e `src/routes/page.svelte.spec.ts`). O teste de componente roda no navegador do Playwright, que precisa ser instalado uma vez:
+```bash
+npx playwright install chromium
 ```
 
 ## Comunicação com Backend

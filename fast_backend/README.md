@@ -187,11 +187,16 @@ Uma única função (`voting.decrypt_lots`) decifra conjuntos de lotes. Um conju
 ### Pré-requisitos
 - Python 3.12 (exigido pelo pacote OpenFHE do PyPI)
 - Poetry (gerenciador de dependências)
-- OpenFHE (biblioteca criptográfica)
+- `libgomp1` e glibc 2.39 ou mais recente (Ubuntu 24.04+), exigidos pelo pacote `openfhe` do PyPI, que o Poetry instala
 
 ### Instalação de Dependências
 ```bash
 poetry install
+```
+
+Sem Poetry, com as versões fixadas na raiz do projeto:
+```bash
+pip install -r ../requirements.txt
 ```
 
 ### Configuração de Ambiente
@@ -350,7 +355,7 @@ A API antiga, com cache em memória por UUID (`encrypt_vote`, `add_vote_to_tally
 ## Testes e Validação
 
 ### Testes Unitários
-- **Cobertura Completa**: Todos os módulos testados
+- **Quantidade**: 125 testes unitários e 7 de estresse
 - **Mocks de Banco**: Testes isolados com SQLite em memória
 - **Validação Criptográfica**: Testes de integridade das operações
 
@@ -409,4 +414,4 @@ O sistema implementa múltiplas camadas de segurança:
 
 1. **Camada Criptográfica**: Proteção dos votos via FHE
 2. **Camada de Autenticação**: Controle de acesso via JWT e Argon2
-3. **Camada de Integridade**: Provas zero-knowledge para validação
+3. **Camada de Integridade**: Comprovantes, cadeia de hashes entre os lotes e dupla contagem na apuração (a prova zero-knowledge é simulada; ver Limitações)

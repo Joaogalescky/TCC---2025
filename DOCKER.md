@@ -52,6 +52,8 @@ docker compose down -v
 docker system prune -a
 ```
 
+**Atenção:** `down -v` apaga também o volume `eleicao_keys`. Sem as chaves, os votos já gravados não podem mais ser decifrados. Use só quando for recomeçar do zero (veja "Recomeçar com o banco de dados vazio").
+
 ## Estrutura
 
 ```
@@ -84,6 +86,8 @@ Edite `.env` conforme necessário:
 # Backend
 DATABASE_URL=sqlite+aiosqlite:///database.db
 SECRET_KEY=troque-por-uma-chave-secreta
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
 PLAINTEXT_MODULUS=65537
 MULTIPLICATIVE_DEPTH=2
 
@@ -161,4 +165,5 @@ Para desenvolvimento local sem Docker, consulte o README.md principal.
 Para produção, altere:
 1. SECRET_KEY no `.env`
 2. Configure HTTPS
-3. Use banco de dados externo (MySQL/PostgreSQL)
+3. Para usar um banco externo (MySQL/PostgreSQL), implemente proteções equivalentes às do SQLite: o código só aplica `BEGIN IMMEDIATE`, as tabelas `WITHOUT ROWID` e o `PRAGMA secure_delete` quando o banco é SQLite
+4. Mantenha o backend com **1 worker**: a serialização dos votos usa um `asyncio.Lock` em memória, que não é compartilhado entre processos
